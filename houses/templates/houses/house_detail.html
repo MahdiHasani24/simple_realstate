@@ -1,0 +1,14 @@
+{% extends 'houses/base.html' %}
+
+{% block content %}
+<a href="{% url 'house_list' %}">← Back to listings</a>
+<h2>{{ house.title }}</h2>
+{% if house.image %}
+    <img src="{{ house.image.url }}" alt="{{ house.title }}" style="max-width: 100%; border-radius: 8px;">
+{% endif %}
+<p class="price">${{ house.price }}</p>
+<p>📍 {{ house.location }}</p>
+<p>{{ house.bedrooms }} bedrooms · {{ house.bathrooms }} bathrooms · {{ house.area_sqft }} sqft</p>
+<p>{{ house.description }}</p>
+<p><small>Posted on {{ house.created_at|date:"M d, Y" }}</small></p>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'houses/base.html' %}
+
+{% block content %}
+<div class="grid">
+    {% for house in houses %}
+        <a href="{% url 'house_detail' house.pk %}" class="card">
+            {% if house.image %}
+                <img src="{{ house.image.url }}" alt="{{ house.title }}">
+            {% endif %}
+            <div class="card-body">
+                <h3>{{ house.title }}</h3>
+                <p class="price">${{ house.price }}</p>
+                <p>📍 {{ house.location }}</p>
+                <p>{{ house.bedrooms }} bd · {{ house.bathrooms }} ba · {{ house.area_sqft }} sqft</p>
+            </div>
+        </a>
+    {% empty %}
+        <p>No houses available yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}
